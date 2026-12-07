@@ -1,5 +1,10 @@
 # mcp-notatki
 
+[![tests](https://github.com/Azarion24/mcp-notatki/actions/workflows/tests.yml/badge.svg)](https://github.com/Azarion24/mcp-notatki/actions/workflows/tests.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+![FastMCP](https://img.shields.io/badge/FastMCP-4.x-purple)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 An [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server that gives AI models such as Claude **controlled** access to Markdown notes.
 
 A regular AI chat can't see your disk. This server exposes a single folder and only `.md` files, and blocks attempts to escape that folder (path traversal, e.g. `../secret.md`).
