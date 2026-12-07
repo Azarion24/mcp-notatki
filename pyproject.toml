@@ -1,7 +1,7 @@
 [project]
 name = "mcp-notatki"
 version = "0.1.0"
-description = "Serwer MCP, który daje modelom AI kontrolowany dostęp do notatek Markdown."
+description = "MCP server that gives AI models controlled access to Markdown notes."
 readme = "README.md"
 license = "MIT"
 authors = [

@@ -4,8 +4,9 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# Prywatne notatki - przykładowe są w folderze przyklady/
+# Private notes - sample notes live in examples/
 notatki/
 
-# Lokalny plik do ręcznego testu path traversal (zastąpiony testami w tests/)
+# Local files: manual path traversal test (covered by tests/) and personal study notes
 sekret.md
+docs/

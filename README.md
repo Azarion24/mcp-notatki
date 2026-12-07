@@ -1,23 +1,27 @@
 # mcp-notatki
 
-Serwer [MCP](https://modelcontextprotocol.io) (Model Context Protocol), który daje modelom AI — np. Claude — **kontrolowany** dostęp do notatek w plikach Markdown.
+An [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server that gives AI models such as Claude **controlled** access to Markdown notes.
 
-Zwykły czat AI nie widzi Twojego dysku. Ten serwer udostępnia mu tylko jeden folder i tylko pliki `.md`, a próby wyjścia poza folder (path traversal, np. `../sekret.md`) są blokowane.
+A regular AI chat can't see your disk. This server exposes a single folder and only `.md` files, and blocks attempts to escape that folder (path traversal, e.g. `../secret.md`).
 
-Zbudowany w Pythonie na [FastMCP](https://gofastmcp.com).
+Built in Python with [FastMCP](https://gofastmcp.com). Tool descriptions and messages are in Polish (*notatki* means *notes*).
 
-## Narzędzia
+## Tools
 
-| Narzędzie | Co robi | Przykładowy wynik |
+| Tool | What it does | Example result |
 |---|---|---|
-| `list_notes()` | Zwraca nazwy wszystkich notatek `.md` | `["praca.md", "zakupy.md"]` |
-| `read_note(filename)` | Zwraca treść jednej notatki | `"# Zakupy\n\n- mleko ..."` |
-| `search_notes(query)` | Szuka frazy (bez rozróżniania wielkości liter) we wszystkich notatkach | `[{"file": "zakupy.md", "snippet": "..."}]` |
-| `create_note(title, content)` | Tworzy nową notatkę `title.md`; nie nadpisuje istniejących | `"Notatka 'plan' została utworzona."` |
+| `list_notes()` | Lists all `.md` notes | `["praca.md", "zakupy.md"]` |
+| `read_note(filename)` | Returns the content of a note | `"# Lista zakupów\n\n- mleko ..."` |
+| `search_notes(query)` | Case-insensitive search across all notes, returns files with a snippet | `[{"file": "zakupy.md", "snippet": "..."}]` |
+| `create_note(title, content)` | Creates `title.md`; never overwrites an existing note | `"Notatka 'plan' została utworzona."` |
 
-## Instalacja
+## Security
 
-Wymagany Python 3.10+ i [uv](https://docs.astral.sh/uv/).
+Every file name coming from the model goes through `_safe_path()`, which resolves the path and accepts it only if it points directly inside the notes folder. This rejects `../`, absolute paths and subfolders, both when reading and creating notes, and the check runs before any file access, so it does not reveal whether files outside the folder exist. The tests in `tests/` cover these cases.
+
+## Installation
+
+Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/Azarion24/mcp-notatki.git
@@ -25,55 +29,54 @@ cd mcp-notatki
 uv sync
 ```
 
-Notatki trzymane są w folderze `notatki/` obok programu (jest w `.gitignore`, więc prywatne notatki nie trafią do repozytorium). Żeby szybko wypróbować serwer, skopiuj przykłady:
+Notes are stored in the `notatki/` folder next to the server. It is git-ignored, so private notes never end up in the repository. To try the server quickly, copy the sample notes:
 
 ```bash
-cp -r przyklady notatki
+cp -r examples notatki
 ```
 
-Inny folder możesz wskazać zmienną środowiskową `NOTATKI_DIR`.
+You can point the server at another folder with the `NOTATKI_DIR` environment variable.
 
-## Podłączenie do Claude
+## Connecting to Claude
 
 **Claude Code:**
 
 ```bash
-claude mcp add notatki -- uv run --directory /sciezka/do/mcp-notatki python notatki_mcp.py
+claude mcp add notatki -- uv run --directory /path/to/mcp-notatki python notatki_mcp.py
 ```
 
-**Claude Desktop** — dopisz do `claude_desktop_config.json`:
+**Claude Desktop**: add this to `claude_desktop_config.json`:
 
 ```json
 {
   "mcpServers": {
     "notatki": {
       "command": "uv",
-      "args": ["run", "--directory", "/sciezka/do/mcp-notatki", "python", "notatki_mcp.py"],
-      "env": { "NOTATKI_DIR": "/sciezka/do/moich/notatek" }
+      "args": ["run", "--directory", "/path/to/mcp-notatki", "python", "notatki_mcp.py"],
+      "env": { "NOTATKI_DIR": "/path/to/my/notes" }
     }
   }
 }
 ```
 
-Potem możesz pytać np. *„Co mam na liście zakupów?”* albo *„Zapisz notatkę z pomysłem na aplikację”*.
+Then just ask, e.g. *"What's on my shopping list?"* or *"Save a note with my app idea"*.
 
-## Testy
+## Tests
 
 ```bash
 uv run pytest
 ```
 
-Testy sprawdzają m.in., że `read_note` i `create_note` blokują ścieżki typu `../sekret.md`.
+CI runs the tests on Linux and Windows with Python 3.10 and 3.14.
 
-## Struktura
+## Project structure
 
 ```
-notatki_mcp.py   # serwer MCP z czterema narzędziami
-tests/           # testy pytest
-przyklady/       # przykładowe notatki do wypróbowania
-docs/            # podsumowanie nauki (PDF) - omówienie kodu krok po kroku
+notatki_mcp.py   # MCP server with four tools
+tests/           # pytest tests, including path traversal cases
+examples/        # sample notes (in Polish) to try the server
 ```
 
-## Licencja
+## License
 
 [MIT](LICENSE)
