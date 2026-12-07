@@ -1,0 +1,1 @@
+Ten plik NIE powinien pojawić się w list_notes, bo nie jest .md

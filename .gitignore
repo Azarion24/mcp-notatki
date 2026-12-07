@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Prywatne notatki - przykładowe są w folderze przyklady/
+notatki/
+
+# Lokalny plik do ręcznego testu path traversal (zastąpiony testami w tests/)
+sekret.md

@@ -1,0 +1,22 @@
+[project]
+name = "mcp-notatki"
+version = "0.1.0"
+description = "Serwer MCP, który daje modelom AI kontrolowany dostęp do notatek Markdown."
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Mateusz Kubasiewicz", email = "delorn4@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=4.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
