@@ -20,7 +20,7 @@ Zbudowany w Pythonie na [FastMCP](https://gofastmcp.com).
 Wymagany Python 3.10+ i [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/<twoj-login>/mcp-notatki.git
+git clone https://github.com/Azarion24/mcp-notatki.git
 cd mcp-notatki
 uv sync
 ```
